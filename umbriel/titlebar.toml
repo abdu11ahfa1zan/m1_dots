@@ -1,0 +1,22 @@
+[colors.title_bar]
+background = "#131313CC"
+background_unfocused = "#131313CC"
+text = "#ffffff"
+text_unfocused = "#ffffff"
+
+close = "#13131300"
+close_glyph = "#ffffff"
+close_glyph_hover = "#131313"
+
+maximize = "#131313"
+maximize_glyph = "#ffffff"
+maximize_glyph_hover = "#ffffff"
+
+minimize = "#131313"
+minimize_glyph = "#ffffff"
+minimize_glyph_hover = "#ffffff"
+
+
+[colors.border]
+focused = "#ffffff"
+unfocused = "#131313"

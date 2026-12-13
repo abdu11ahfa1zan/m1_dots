@@ -1,0 +1,71 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 4,
+  "margin-left": 0,
+  "margin-right": 0,
+  "modules-left": [
+    "hyprland/workspaces",
+    "custom/text",
+    "hyprland/window",
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "mpris",
+    "tray",	
+    "network",
+    "wireplumber#sink",
+    "battery"
+  ],
+
+
+  "hyprland/window": {
+    "format": "{title}",
+    "separate-outputs": true,
+    "max-length": 50,
+  },
+  "mpris": {
+	  "format": "{dynamic}",
+	  "format-paused": "<i>{dynamic}</i>",
+	  "max-length": 50,
+	  "interval": 30,
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 8
+  },
+
+"custom/text": {
+	"format": "|"
+},
+
+  "wireplumber#sink": {
+    "format": "vol: {volume}%",
+    "format-muted": "vol: mut",
+    "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5,
+    "max-volume": 150
+  },
+  "wireplumber#source": {
+    "node-type": "Audio/Source",
+    "format": "mic: {volume}%",
+    "format-muted": "mic: mut",
+    "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "scroll-step": 5,
+    "max-volume": 150
+  },
+  "battery": {
+    "interval": 5,
+    "states": {
+      "good": 99,
+      "warning": 30,
+      "critical": 20
+    },
+    "format": "bat: {capacity}%"
+}
+}

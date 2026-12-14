@@ -50,7 +50,7 @@ local menu = "rofi -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-   hl.exec_cmd("~/Scripts/startupscript.sh")
+   hl.exec_cmd("$HOME/.config/Scripts/startupscript.sh")
  end)
 
 
@@ -144,7 +144,7 @@ hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}   
 hl.curve("almostLinear",   { type = "bezier", points = { {0.25, 0.1},   {0.5, 1.1}    } })
 hl.curve("quick",          { type = "bezier", points = { {0, 0},    {0, 0}     } })
 hl.curve("niriOpen",  { type = "bezier", points = { {0.25, 0.46},    {0.45, 0.94}     } }) -- ease-out-expo
-hl.curve("niriClose", { type = "bezier", points = { {1.25, 1.46}, {1.45, 1.0} } }) -- ease-out-quad
+hl.curve("cccc", { type = "bezier", points = { {2, 1.46}, {1.45, 1.0} } }) -- ease-out-quad
 
 
 hl.curve("niriMove",      { type = "spring", mass = 1, stiffness = 555.56, dampening = 47.14 }) -- 800 / 1.44
@@ -153,10 +153,12 @@ hl.curve("easy",           { type = "spring", mass = 0.6, stiffness = 400.1191, 
 
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = false,  speed = 1,  bezier = "niriClose", style = "popin 100%" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 1.8,  bezier = "niriClose",  style = "popin 100%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.8,  bezier = "niriClose", style = "popin 100%" })
+hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",    enabled = true, speed = 1.8, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 1.8, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.5, bezier = "easeInOutCubic", style = "slide" })
+
+
 hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
 hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
@@ -288,7 +290,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd([[cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy]]))
 hl.bind("Alt + space", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("~/Scripts/powermenu.sh"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("$HOME/.config/Scripts/powermenu.sh"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -299,13 +301,13 @@ hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })) -- maximize-window-to-edges
 hl.bind(mainMod .. " + D", hl.dsp.window.fullscreen())                                          -- fullscreen-window
-hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))  
+hl.bind(mainMod .. " + S", hl.dsp.window.float({ action = "toggle" }))
 
 
 -- Screenshotting:
-hl.bind("Print", hl.dsp.exec_cmd("~/Scripts/screenshot.sh"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("~/Scripts/screenshot.sh -f"))
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("~/Scripts/screenshot.sh -w"))
+hl.bind("Print", hl.dsp.exec_cmd("$HOME/.config/Scripts/screenshot.sh"))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("$HOME/.config/Scripts/screenshot.sh -f"))
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("$HOME/.config/Scripts/screenshot.sh -w"))
 
 
 -- Switch workspaces with mainMod + [0-9]
@@ -329,12 +331,12 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("$HOME/.config/Scripts/osd.sh -v5"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("$HOME/.config/Scripts/osd.sh -v-5"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("$HOME/.config/Scripts/osd.sh -b5"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("$HOME/.config/Scripts/osd.sh -b-5"),                  { locked = true, repeating = true })
 
 -- Requires playerctl
 hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })

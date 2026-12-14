@@ -27,6 +27,14 @@ set -gx VISUAL nvim
 
 # --- Functions ---
 
+function conf
+	zeditor ~/.config/"$argv[1]"
+end
+
+function confn
+	nvim ~/.config/"$argv[1]"
+end
+
 function ghsize
     if test -z "$argv[1]"
         echo "Usage: ghsize <github-url-or-owner/repo>"
@@ -67,7 +75,7 @@ end
 function c
     calc $argv
 end
-function installd 
+function installd
     echo "$argv" >> ~/Documents/tobeinstalled.txt
 end
 function internet

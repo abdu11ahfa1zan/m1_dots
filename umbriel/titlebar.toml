@@ -1,22 +1,22 @@
 [colors.title_bar]
-background = "#131313CC"
-background_unfocused = "#131313CC"
-text = "#ffffff"
-text_unfocused = "#ffffff"
+background = "#1f1f1fCC"
+background_unfocused = "#1f1f1fCC"
+text = "#e46767"
+text_unfocused = "#e46767"
 
-close = "#13131300"
-close_glyph = "#ffffff"
-close_glyph_hover = "#131313"
+close = "#1f1f1f00"
+close_glyph = "#e46767"
+close_glyph_hover = "#1f1f1f"
 
-maximize = "#131313"
-maximize_glyph = "#ffffff"
-maximize_glyph_hover = "#ffffff"
+maximize = "#1f1f1f"
+maximize_glyph = "#e46767"
+maximize_glyph_hover = "#e46767"
 
-minimize = "#131313"
-minimize_glyph = "#ffffff"
-minimize_glyph_hover = "#ffffff"
+minimize = "#1f1f1f"
+minimize_glyph = "#e46767"
+minimize_glyph_hover = "#e46767"
 
 
 [colors.border]
-focused = "#ffffff"
-unfocused = "#131313"
+focused = "#e46767"
+unfocused = "#1f1f1f"

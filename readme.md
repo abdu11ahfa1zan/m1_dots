@@ -6,13 +6,15 @@ My dotfiles for a minimal, dark, monochrome Wayland desktop on **CachyOS** (Arch
 
 # IMPORTANT dependencies
     -Hyprland (obv)
-    -Hyprlock, hyprpolkitagent, hypridle (the hypr ecosystem)
+    -Hyprlock, hyprpolkitagent, hypridle and hyprshutdown (the hypr ecosystem)
     -Mako (notifications)
     -Brightnessctl, (for managing brightness)
     -Waybar, for the status bar
+    -cliphist, a clipboard manager
+    -rofi, a menu thingy i use for clipboard apps and powermenu
     -Awww, for the wallpapers -- my walls are inside a folder called walls_mono
     -Departure Mono font, it is included inside a folder called fonts, move the .ttf file to .local/share/fonts and run fc-cache -fv in terminal.
-    -Gammastep, blue light filter, this is by default configured to run when u open the laptop. to not make it run, change the folder in Scripts/startup*
+    -Gammastep, blue light filter, this is by default configured to run when u open the laptop. to not make it run, change the file in Scripts/startup*
 
 # Instructions
     -move all your backup stuff into a seperate folder and place these folders into .config/ 

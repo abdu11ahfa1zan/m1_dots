@@ -30,6 +30,13 @@
   box-shadow: none;
 }
 
+#mpris.paused, #mpris.stopped {
+  padding: 0;
+  margin: 0;
+  font-size: 0;
+}
+
+
 window#waybar {
   background: @background;
   font-family: "Departure Mono", "Symbols Only Nerd Font Propo", "Aporetic Sans";

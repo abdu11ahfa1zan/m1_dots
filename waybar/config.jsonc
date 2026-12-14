@@ -8,7 +8,7 @@
   "modules-left": [
     "hyprland/workspaces",
     "custom/text",
-    "hyprland/window",
+    "hyprland/window"
   ],
   "modules-center": [
     "clock"
@@ -25,14 +25,15 @@
   "hyprland/window": {
     "format": "{title}",
     "separate-outputs": true,
-    "max-length": 50,
+    "max-length": 50
   },
-  "mpris": {
-	  "format": "{dynamic}",
-	  "format-paused": "<i>{dynamic}</i>",
-	  "max-length": 50,
-	  "interval": 30,
-  },
+"mpris": {
+  "format": "{player_icon} {artist} - {title}",
+  "format-paused": "",
+  "format-stopped": "",
+  "player-icons": { "default": "▶" },
+  "ignored-players": ["youtube"]
+},
   "tray": {
     "icon-size": 14,
     "spacing": 8

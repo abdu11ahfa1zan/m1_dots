@@ -2,7 +2,22 @@
 
 My dotfiles for a minimal, dark, monochrome Wayland desktop on **CachyOS** (Arch-based). The main setup is **Hyprland** with Waybar, Mako and Rofi, using a black and grey palette and the Departure Mono font.
 
-## What's in here
+
+
+# IMPORTANT dependencies
+    -Hyprland (obv)
+    -Hyprlock, hyprpolkitagent, hypridle (the hypr ecosystem)
+    -Mako (notifications)
+    -Brightnessctl, (for managing brightness)
+    -Waybar, for the status bar
+    -Awww, for the wallpapers -- my walls are inside a folder called walls_mono
+    -Departure Mono font, it is included inside a folder called fonts, move the .ttf file to .local/share/fonts and run fc-cache -fv in terminal.
+    -Gammastep, blue light filter, this is by default configured to run when u open the laptop. to not make it run, change the folder in Scripts/startup*
+
+# Instructions
+    -move all your backup stuff into a seperate folder and place these folders into .config/ 
+    -Put scripts into a folder with the path .config/Scripts/ or change the path in the hyprland config. 
+
 
 | Folder | What it configures |
 |---|---|
@@ -72,8 +87,6 @@ On CachyOS the official-repo packages install with `sudo pacman -S <packages>`. 
 These are set up for the original machine, so check them first:
 
 - **Hardcoded paths:** `hypr/hyprlock.conf` (lock screen wallpaper) and `fish/config.fish` contain absolute paths to the author's home directory. Change them to yours, or lock and fish will complain.
-- **Startup script:** `hyprland.lua` runs `~/Scripts/startupscript.sh` when Hyprland starts. **That script is not in this repo**, so create it yourself. It should start the things the config expects: `waybar`, `mako`, `hypridle`, `gammastep`, and a clipboard watcher (`wl-paste --watch cliphist store`), plus a polkit agent if you use one.
-- **Other missing scripts:** `~/Scripts/powermenu.sh` (Super+Escape) and `~/Scripts/screenshot.sh` (Print keys) are also not included. Create them, or edit or remove those binds in `hyprland.lua`.
 - **File manager:** the `fileManager` variable in `hyprland.lua` is set to `luciole`. Change it to whatever you use (Thunar, Nautilus, Dolphin).
 - **Fish:** starship and fastfetch run on every shell start, so install both first. Lines about `pipx`, `nvm` and `spicetify` can be deleted if you don't use them.
 
